@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLASSIFIED // AGENT BRIEFING</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+
+  :root {
+    --pink: #ff2d78;
+    --pink-glow: #ff2d7888;
+    --pink-dim: #ff2d7833;
+    --dark: #0a0a0f;
+    --darker: #06060a;
+    --card: #0f0f18;
+    --text: #e0dfe8;
+    --muted: #6a6880;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    cursor: crosshair;
+  }
+
+  /* SCANLINES */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* VIGNETTE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  /* SLIDE CONTAINER */
+  .deck {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: all;
+    z-index: 10;
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-80px) scale(0.9);
+  }
+
+  .slide.exit-right {
+    opacity: 0;
+    transform: translateX(80px) scale(0.9);
+  }
+
+  /* TYPOGRAPHY */
+  h1 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--pink);
+    text-shadow: 0 0 40px var(--pink-glow), 0 0 80px var(--pink-dim);
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  h2 {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--pink);
+    text-shadow: 0 0 30px var(--pink-glow);
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  p, li {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 700px;
+    text-align: center;
+  }
+
+  .mono {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: clamp(0.75rem, 1.2vw, 1rem);
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .tag {
+    display: inline-block;
+    border: 1px solid var(--pink);
+    color: var(--pink);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    padding: 4px 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    animation: flicker 3s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 96%, 100% { opacity: 1; }
+    97% { opacity: 0.4; }
+    98% { opacity: 1; }
+    99% { opacity: 0.3; }
+  }
+
+  /* CLASSIFIED STAMP */
+  .stamp {
+    position: relative;
+    border: 4px solid var(--pink);
+    padding: 8px 30px;
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(1rem, 2.5vw, 1.6rem);
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    transform: rotate(-4deg);
+    margin-top: 30px;
+    text-shadow: 0 0 20px var(--pink-glow);
+    box-shadow: 0 0 20px var(--pink-dim), inset 0 0 20px var(--pink-dim);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 80px;
+    height: 2px;
+    background: var(--pink);
+    margin: 24px auto;
+    box-shadow: 0 0 12px var(--pink-glow);
+  }
+
+  /* GRID CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--pink-dim);
+    border-radius: 4px;
+    padding: 28px 22px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+  }
+
+  .card:hover {
+    border-color: var(--pink);
+    box-shadow: 0 0 30px var(--pink-dim);
+    transform: translateY(-4px);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--pink), transparent);
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 0 8px var(--pink-glow));
+  }
+
+  .card h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--pink);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .card p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  /* STAT BAR */
+  .stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 600px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .stat-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    min-width: 120px;
+    text-align: right;
+  }
+
+  .stat-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--card);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .stat-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--pink), #ff6baa);
+    border-radius: 3px;
+    width: 0%;
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 0 10px var(--pink-glow);
+  }
+
+  .slide.active .stat-fill { width: var(--w); }
+
+  /* RADAR */
+  .radar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 1px solid var(--pink-dim);
+    position: relative;
+    margin-bottom: 30px;
+  }
+
+  .radar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0deg, var(--pink-dim) 40deg, transparent 80deg);
+    animation: radarSweep 3s linear infinite;
+  }
+
+  .radar::after {
+    content: '+';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    color: var(--pink);
+    font-size: 1.5rem;
+    text-shadow: 0 0 10px var(--pink-glow);
+  }
+
+  .radar .ring {
+    position: absolute;
+    border: 1px solid var(--pink-dim);
+    border-radius: 50%;
+  }
+
+  .radar .ring:nth-child(1) { inset: 25%; }
+  .radar .ring:nth-child(2) { inset: 50%; }
+
+  .radar .blip {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--pink);
+    animation: blink 2s infinite;
+  }
+
+  .blip:nth-child(3) { top: 30%; left: 60%; animation-delay: 0.5s; }
+  .blip:nth-child(4) { top: 65%; left: 35%; animation-delay: 1.2s; }
+  .blip:nth-child(5) { top: 20%; left: 25%; animation-delay: 0.8s; }
+
+  @keyframes radarSweep { to { transform: rotate(360deg); } }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+  /* TYPING CURSOR */
+  .typing::after {
+    content: '█';
+    animation: cursorBlink 0.8s step-end infinite;
+    color: var(--pink);
+    margin-left: 2px;
+  }
+
+  @keyframes cursorBlink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* BOTTOM NAV */
+  .nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    z-index: 100;
+    background: linear-gradient(transparent, var(--darker));
+  }
+
+  .nav-dots {
+    display: flex;
+    gap: 10px;
+  }
+
+  .nav-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--pink);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-dot.active {
+    background: var(--pink);
+    box-shadow: 0 0 12px var(--pink-glow);
+  }
+
+  .nav-btn {
+    background: none;
+    border: 1px solid var(--pink-dim);
+    color: var(--pink);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    padding: 8px 20px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nav-btn:hover {
+    background: var(--pink);
+    color: var(--dark);
+    box-shadow: 0 0 20px var(--pink-glow);
+  }
+
+  .slide-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    z-index: 100;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .topbar-left { display: flex; align-items: center; gap: 8px; }
+
+  .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--pink);
+    border-radius: 50%;
+    animation: blink 1.5s infinite;
+    box-shadow: 0 0 8px var(--pink);
+  }
+
+  /* PROGRESS BAR */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), #ff6baa);
+    box-shadow: 0 0 12px var(--pink-glow);
+    z-index: 200;
+    transition: width 0.5s ease;
+  }
+
+  /* GLITCH */
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before, .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+  }
+
+  .glitch::before {
+    color: #0ff;
+    animation: glitch1 3s infinite;
+    clip-path: inset(0 0 80% 0);
+  }
+
+  .glitch::after {
+    color: var(--pink);
+    animation: glitch2 3s infinite;
+    clip-path: inset(80% 0 0 0);
+  }
+
+  @keyframes glitch1 {
+    0%,93%,100% { transform: translate(0); }
+    94% { transform: translate(-3px, 1px); }
+    96% { transform: translate(3px, -1px); }
+  }
+
+  @keyframes glitch2 {
+    0%,93%,100% { transform: translate(0); }
+    95% { transform: translate(3px, 2px); }
+    97% { transform: translate(-2px, -1px); }
+  }
+
+  /* CORNERS */
+  .corner-decor {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-color: var(--pink-dim);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .corner-decor.tl { top: 30px; left: 30px; border-width: 1px 0 0 1px; }
+  .corner-decor.tr { top: 30px; right: 30px; border-width: 1px 1px 0 0; }
+  .corner-decor.bl { bottom: 60px; left: 30px; border-width: 0 0 1px 1px; }
+  .corner-decor.br { bottom: 60px; right: 30px; border-width: 0 1px 1px 0; }
+
+  /* TIMELINE */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 500px;
+    width: 100%;
+    margin-top: 20px;
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--pink-dim);
+  }
+
+  .timeline-item {
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--pink);
+    border-radius: 50%;
+    background: var(--dark);
+  }
+
+  .timeline-item.done::before {
+    background: var(--pink);
+    box-shadow: 0 0 8px var(--pink);
+  }
+
+  .timeline-item h3 {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    color: var(--pink);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .timeline-item p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  /* MISSION COMPLETE */
+  .big-icon {
+    font-size: 4rem;
+    filter: drop-shadow(0 0 30px var(--pink-glow));
+    margin-bottom: 20px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .slide { padding: 40px 24px; }
+    .card-grid { grid-template-columns: 1fr; }
+    .nav { padding: 12px 20px; }
+    .topbar { padding: 12px 20px; }
+    .radar { width: 140px; height: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CHROME -->
+<div class="progress" id="progress"></div>
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="live-dot"></div>
+    <span>secure channel // encrypted</span>
+  </div>
+  <span id="clock"></span>
+</div>
+<div class="corner-decor tl"></div>
+<div class="corner-decor tr"></div>
+<div class="corner-decor bl"></div>
+<div class="corner-decor br"></div>
+
+<!-- SLIDES -->
+<div class="deck" id="deck">
+
+  <!-- 0: TITLE -->
+  <div class="slide active">
+    <div class="tag">Signal Intercepted</div>
+    <h1 class="glitch" data-text="Agent Briefing">Agent Briefing</h1>
+    <div class="divider"></div>
+    <p class="mono typing" style="margin-top:10px">Clearance Level: Omega</p>
+    <div class="stamp" style="margin-top:40px">Classified</div>
+  </div>
+
+  <!-- 1: RADAR -->
+  <div class="slide">
+    <div class="radar">
+      <div class="ring"></div>
+      <div class="ring"></div>
+      <div class="blip"></div>
+      <div class="blip"></div>
+      <div class="blip"></div>
+    </div>
+    <h2>Mission Detected</h2>
+    <p>Three high-value targets identified across sectors. Your handler has authorized full operational clearance. This is not a drill.</p>
+    <p class="mono" style="margin-top:20px; color:var(--pink)">▸ Codename: Neon Viper</p>
+  </div>
+
+  <!-- 2: OBJECTIVES -->
+  <div class="slide">
+    <div class="tag">Directive</div>
+    <h2>Objectives</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🛰</div>
+        <h3>Intercept</h3>
+        <p>Secure uplink to satellite grid Sigma-9</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔐</div>
+        <h3>Decrypt</h3>
+        <p>Break AES-512 cipher on stolen intel files</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👤</div>
+        <h3>Extract</h3>
+        <p>Retrieve asset from hostile territory</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3: THREAT LEVEL -->
+  <div class="slide">
+    <div class="tag">Intel Report</div>
+    <h2>Threat Analysis</h2>
+    <div class="stat-row">
+      <div class="stat">
+        <span class="stat-label">Hostiles</span>
+        <div class="stat-bar"><div class="stat-fill" style="--w:85%"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Encryption</span>
+        <div class="stat-bar"><div class="stat-fill" style="--w:70%"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Surveillance</span>
+        <div class="stat-bar"><div class="stat-fill" style="--w:92%"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Exfil Risk</span>
+        <div class="stat-bar"><div class="stat-fill" style="--w:60%"></div></div>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time Pressure</span>
+        <div class="stat-bar"><div class="stat-fill" style="--w:95%"></div></div>
+      </div>
+    </div>
+    <p class="mono" style="margin-top:30px; color:var(--pink)">⚠ Threat Level: Critical</p>
+  </div>
+
+  <!-- 4: TIMELINE -->
+  <div class="slide">
+    <div class="tag">Operations</div>
+    <h2>Mission Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item done">
+        <h3>0200h — Insertion</h3>
+        <p>HALO drop into sector. Radio silence begins.</p>
+      </div>
+      <div class="timeline-item done">
+        <h3>0315h — Recon</h3>
+        <p>Map patrol routes. Deploy surveillance drones.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>0500h — Breach</h3>
+        <p>Infiltrate compound via sub-level access tunnels.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>0530h — Extraction</h3>
+        <p>Secure the asset. Signal for helicopter exfil.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5: AGENT PROFILE -->
+  <div class="slide">
+    <div class="tag">Dossier</div>
+    <h2>Agent Profile</h2>
+    <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card" style="text-align:left">
+        <h3 style="margin-bottom:14px">Specs</h3>
+        <p style="text-align:left; color:var(--muted); font-size:0.85rem; line-height:2.2">
+          <span style="color:var(--pink)">Codename:</span> Neon Viper<br>
+          <span style="color:var(--pink)">Status:</span> Active<br>
+          <span style="color:var(--pink)">Clearance:</span> Omega-7<br>
+          <span style="color:var(--pink)">Specialty:</span> Cyber Ops
+        </p>
+      </div>
+      <div class="card" style="text-align:left">
+        <h3 style="margin-bottom:14px">Skills</h3>
+        <p style="text-align:left; color:var(--muted); font-size:0.85rem; line-height:2.2">
+          <span style="color:var(--pink)">▸</span> Cryptanalysis<br>
+          <span style="color:var(--pink)">▸</span> Social Engineering<br>
+          <span style="color:var(--pink)">▸</span> Close Quarters<br>
+          <span style="color:var(--pink)">▸</span> Signal Intel
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6: END -->
+  <div class="slide">
+    <div class="big-icon">🩷</div>
+    <h1 style="font-size:clamp(2rem,5vw,3.5rem)">Mission Accepted</h1>
+    <div class="divider"></div>
+    <p style="margin-top:10px">The clock is ticking, agent. Trust no one.</p>
+    <p class="mono" style="margin-top:30px">This message will self-destruct.</p>
+    <div class="stamp" style="margin-top:30px; animation: flicker 2s infinite;">Good Luck</div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="nav-btn" onclick="go(-1)">◂ Prev</button>
+  <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+    <div class="nav-dots" id="dots"></div>
+    <span class="slide-counter" id="counter"></span>
+  </div>
+  <button class="nav-btn" onclick="go(1)">Next ▸</button>
+</nav>
+
+<!-- AUDIO: Kim Possible communicator beep (base64 tiny beep) -->
+<script>
+  const AC = new (window.AudioContext || window.webkitAudioContext)();
+  function beep() {
+    const o = AC.createOscillator();
+    const g = AC.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(1200, AC.currentTime);
+    o.frequency.exponentialRampToValueAtTime(800, AC.currentTime + 0.12);
+    g.gain.setValueAtTime(0.08, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + 0.15);
+    o.connect(g).connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + 0.15);
+  }
+
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  const progress = document.getElementById('progress');
+  let cur = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dots.appendChild(d);
+  });
+
+  function update() {
+    slides.forEach((s, i) => {
+      s.classList.remove('active', 'exit-left', 'exit-right');
+      if (i === cur) s.classList.add('active');
+      else if (i < cur) s.classList.add('exit-left');
+      else s.classList.add('exit-right');
+    });
+    dots.querySelectorAll('.nav-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+    counter.textContent = `${String(cur + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    progress.style.width = `${((cur + 1) / slides.length) * 100}%`;
+  }
+
+  function goTo(i) {
+    if (i < 0 || i >= slides.length || i === cur) return;
+    cur = i;
+    beep();
+    update();
+  }
+
+  function go(dir) { goTo(cur + dir); }
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+
+  // Touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const diff = tx - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) go(diff > 0 ? 1 : -1);
+  });
+
+  // Clock
+  function tick() {
+    const d = new Date();
+    document.getElementById('clock').textContent =
+      d.toLocaleTimeString('en-US', { hour12: false }) + ' UTC';
+  }
+  tick(); setInterval(tick, 1000);
+
+  update();
+</script>
+
+</body>
+</html>
