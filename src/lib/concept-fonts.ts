@@ -6,6 +6,7 @@ import {
   Courier_Prime,
   Oswald,
   Rajdhani,
+  Silkscreen,
   Syne,
 } from "next/font/google";
 
@@ -46,6 +47,18 @@ export const courierPrime = Courier_Prime({
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-courier",
+});
+
+/**
+ * A genuine bitmap face. Used only for OS chrome — menu bar, window titles —
+ * where it does more to say "old GUI" than any amount of bevel drawing.
+ * Never for body copy; it is unreadable in quantity.
+ */
+export const silkscreen = Silkscreen({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-silkscreen",
 });
 
 /** Handwriting — for the shelf-talker card in the bookshop. */
