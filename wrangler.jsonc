@@ -1,0 +1,29 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // Cloudflare Workers + Static Assets.
+  // `npm run build` produces `out/`; `npm run deploy` uploads it.
+  "name": "alexisbrignoni-site",
+  "compatibility_date": "2025-09-01",
+
+  "assets": {
+    "directory": "./out",
+
+    // Serve /work/foo/ from /work/foo/index.html and fall back to the
+    // statically exported 404 page for anything unmatched.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+
+  // TODO(alexis): point these at your domain once DNS is on Cloudflare.
+  // Both the apex and www should be listed; add a redirect rule in the
+  // dashboard so one canonicalises to the other.
+  // "routes": [
+  //   { "pattern": "example.com", "custom_domain": true },
+  //   { "pattern": "www.example.com", "custom_domain": true }
+  // ],
+
+  "observability": {
+    "enabled": true
+  }
+}

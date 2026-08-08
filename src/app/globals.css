@@ -1,0 +1,286 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------
+   Theme variant
+   Dark mode is an explicit choice stored on <html data-theme>, not a media
+   query, so the toggle in the header can override the OS. The inline script
+   in layout.tsx resolves "system" -> a concrete data-theme before paint.
+   ------------------------------------------------------------------------- */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* -------------------------------------------------------------------------
+   Palette
+   Warm paper + warm near-black, one madder-red accent. The warmth is doing
+   real work: it's what separates "editorial" from "default Tailwind grey".
+   Change the six semantic values below and the whole site re-tones.
+   ------------------------------------------------------------------------- */
+:root {
+  --paper: #fbf9f6; /* page ground */
+  --paper-raised: #ffffff; /* cards, sticky header */
+  --paper-sunken: #f1ece4; /* inset panels, image placeholders */
+
+  --ink: #16130f; /* primary text */
+  --ink-muted: #6b635a; /* secondary text, captions */
+  --ink-faint: #a2988c; /* metadata, disabled */
+
+  --rule: rgb(22 19 15 / 0.12); /* hairlines — the editorial grid made visible */
+  --rule-strong: rgb(22 19 15 / 0.28);
+
+  --accent: #a8412b; /* madder red */
+  --accent-ink: #ffffff; /* text on accent */
+  --accent-soft: rgb(168 65 43 / 0.09);
+
+  --selection: rgb(168 65 43 / 0.18);
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #100e0c;
+  --paper-raised: #1a1613;
+  --paper-sunken: #0a0908;
+
+  --ink: #f4efe7;
+  --ink-muted: #a79c90;
+  --ink-faint: #6e655b;
+
+  --rule: rgb(244 239 231 / 0.14);
+  --rule-strong: rgb(244 239 231 / 0.3);
+
+  --accent: #e0714f;
+  --accent-ink: #17110e;
+  --accent-soft: rgb(224 113 79 / 0.14);
+
+  --selection: rgb(224 113 79 / 0.22);
+
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------------------------
+   Tailwind token bridge
+   `inline` keeps these as var() references so they re-resolve when
+   data-theme flips, instead of being baked at build time.
+   ------------------------------------------------------------------------- */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: var(--font-instrument-serif), "Iowan Old Style", Georgia,
+    "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", Menlo,
+    monospace;
+
+  /* Editorial display scale. Fluid, so the hero is enormous on a laptop and
+     still behaves at 360px. */
+  --text-display-xl: clamp(3rem, 10.5vw, 9rem);
+  --text-display-xl--line-height: 0.92;
+  --text-display-xl--letter-spacing: -0.03em;
+
+  --text-display-lg: clamp(2.5rem, 6.5vw, 5rem);
+  --text-display-lg--line-height: 0.98;
+  --text-display-lg--letter-spacing: -0.025em;
+
+  --text-display-md: clamp(1.875rem, 4vw, 3rem);
+  --text-display-md--line-height: 1.06;
+  --text-display-md--letter-spacing: -0.02em;
+
+  --text-display-sm: clamp(1.375rem, 2.4vw, 1.875rem);
+  --text-display-sm--line-height: 1.18;
+  --text-display-sm--letter-spacing: -0.015em;
+
+  /* Long-form body. Slightly larger and looser than a UI default — this is a
+     site people read, not an app they operate. */
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.7;
+
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.14em;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* -------------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------------- */
+@layer base {
+  * {
+    border-color: var(--rule);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    transition: background-color 400ms var(--ease-editorial),
+      color 400ms var(--ease-editorial);
+  }
+
+  ::selection {
+    background-color: var(--selection);
+  }
+
+  /* Serif numerals in the display face are decorative; keep tabular figures
+     wherever numbers need to line up (metrics, dates, indices). */
+  .tabular,
+  time,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Never trap keyboard users in smooth-scroll or long reveals. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Utilities
+   ------------------------------------------------------------------------- */
+
+/* The 12-column editorial grid. Sections opt in; most content spans a subset
+   so the page reads as a spread rather than a stack of full-width blocks. */
+@utility grid-editorial {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+/* Small-caps metadata label. Used for section numbers, dates, kickers. */
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Link with an underline that draws in from the left on hover. */
+@utility link-draw {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -0.1em;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 420ms var(--ease-out-expo);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Optical hang for large display type set flush-left against a rule. */
+@utility optical-hang {
+  margin-left: -0.055em;
+}
+
+/* -------------------------------------------------------------------------
+   Scroll reveal
+   Progressive enhancement: content is visible by default and only hidden
+   once JS confirms it can bring it back (see <Reveal />). No JS, no blank page.
+   ------------------------------------------------------------------------- */
+[data-reveal-root] [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: opacity 900ms var(--ease-out-expo),
+    transform 900ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal-root] [data-reveal][data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-root] [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Paper grain
+   A barely-there texture over the page ground. At 3.5% it isn't visible as
+   noise — it just stops large flat areas reading as flat screen-grey.
+   ------------------------------------------------------------------------- */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .grain::before {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+/* Marquee track — duplicated content scrolls one full copy then resets. */
+@keyframes marquee-track {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
