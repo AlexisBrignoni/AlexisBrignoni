@@ -39,6 +39,33 @@ const CONCEPTS = [
     bg: "#7E2113",
     ink: "#F7E3C9",
   },
+  {
+    slug: "workbook",
+    n: "04",
+    name: "WORKBOOK",
+    line: "The site is a spreadsheet — formula bar, selected cell, sheet tabs.",
+    note: "Everyone who might hire you lives in spreadsheets, so it reads instantly to a recruiter and lands as a joke with an analyst. The only format where putting your outcomes in a literal table is the right call.",
+    bg: "#FCFCFB",
+    ink: "#13161A",
+  },
+  {
+    slug: "model-card",
+    n: "05",
+    name: "MODEL CARD",
+    line: "You, documented in the format ML teams use to release a model.",
+    note: "Intended Use, Evaluation, Limitations. The Limitations section is the weapon — nobody volunteers weaknesses, and this format makes doing so look like rigour. Wit lands with ML people; still readable to everyone else.",
+    bg: "#0C0F11",
+    ink: "#B8FF3C",
+  },
+  {
+    slug: "catalog",
+    n: "06",
+    name: "CATALOG",
+    line: "Typed library cards on manila stock. Punch holes, date stamps.",
+    note: "The analogue one — no screen metaphor anywhere. Entirely set in a typewriter face, which is most of why it looks like nothing else. Warm and physical rather than designed-on-a-screen.",
+    bg: "#DDD0B4",
+    ink: "#1B1813",
+  },
 ];
 
 export default function ConceptsIndex() {

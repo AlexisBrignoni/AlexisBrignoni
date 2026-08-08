@@ -1,4 +1,4 @@
-import { Archivo, Bodoni_Moda, Syne } from "next/font/google";
+import { Archivo, Bodoni_Moda, Courier_Prime, Syne } from "next/font/google";
 
 /**
  * Fonts used only by the concept explorations in /concepts.
@@ -24,6 +24,19 @@ export const bodoni = Bodoni_Moda({
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-bodoni",
+});
+
+/**
+ * Typewriter. Not a code mono — the letterforms carry ribbon-and-platen
+ * history, which is the entire point when the page is pretending to be a
+ * catalogue card.
+ */
+export const courierPrime = Courier_Prime({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-courier",
 });
 
 /** Quirky geometric with real fashion-graphics attitude at heavy weights. */
