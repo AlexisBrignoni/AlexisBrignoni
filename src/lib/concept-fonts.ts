@@ -1,4 +1,4 @@
-import { Archivo, Syne } from "next/font/google";
+import { Archivo, Bodoni_Moda, Syne } from "next/font/google";
 
 /**
  * Fonts used only by the concept explorations in /concepts.
@@ -12,6 +12,18 @@ export const archivo = Archivo({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-archivo",
+});
+
+/**
+ * Didone — the couture-magazine face. Extreme stroke contrast and fine hairs
+ * that need real size to work, which suits a page built around whitespace.
+ * Optical sizing keeps the hairlines from vanishing at body scale.
+ */
+export const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-bodoni",
 });
 
 /** Quirky geometric with real fashion-graphics attitude at heavy weights. */
