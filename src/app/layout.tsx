@@ -2,9 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { fontVariables } from "@/lib/fonts";
 import { buildMetadata } from "@/lib/seo";
 import { personJsonLd, site } from "@/content/site";
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
-import { RevealRoot } from "@/components/motion";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -62,13 +59,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
       </head>
-      <body className={`${fontVariables} grain antialiased`}>
-        <SiteHeader />
-        <RevealRoot>
-          <main id="main">{children}</main>
-        </RevealRoot>
-        <SiteFooter />
-      </body>
+      {/* Chrome lives in the (site) route group, not here — concept pages
+          need the whole viewport. */}
+      <body className={`${fontVariables} antialiased`}>{children}</body>
     </html>
   );
 }
