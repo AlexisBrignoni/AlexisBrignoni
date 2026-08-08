@@ -1,4 +1,13 @@
-import { Archivo, Bodoni_Moda, Courier_Prime, Syne } from "next/font/google";
+import {
+  Anton,
+  Archivo,
+  Bodoni_Moda,
+  Caveat,
+  Courier_Prime,
+  Oswald,
+  Rajdhani,
+  Syne,
+} from "next/font/google";
 
 /**
  * Fonts used only by the concept explorations in /concepts.
@@ -37,6 +46,39 @@ export const courierPrime = Courier_Prime({
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-courier",
+});
+
+/** Handwriting — for the shelf-talker card in the bookshop. */
+export const caveat = Caveat({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-caveat",
+});
+
+/** Squarish, slightly technical — the default vernacular of game HUDs. */
+export const rajdhani = Rajdhani({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+  variable: "--font-rajdhani",
+});
+
+/** Heavy condensed — film title treatments. */
+export const anton = Anton({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-anton",
+});
+
+/**
+ * Condensed. Stands in for the compressed grotesques used in a film billing
+ * block — that squashed all-caps credit slab at the bottom of a one-sheet.
+ */
+export const oswald = Oswald({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-oswald",
 });
 
 /** Quirky geometric with real fashion-graphics attitude at heavy weights. */
