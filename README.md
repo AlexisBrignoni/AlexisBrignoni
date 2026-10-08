@@ -1,8 +1,8 @@
-![Alexis Brignoni | Applied AI engineering, evaluation, and data science](https://github.com/user-attachments/assets/3cde0f25-20bc-4e64-8619-9145c40670c3)
+# Alexis Brignoni
 
-I'm Alexis, an AI engineer in an enterprise AI Lab with a background in data science and analytics. I lead the design and development of AI applications and evaluation infrastructure, working with product teams and domain experts to turn complex requirements into working systems.
+*AI engineering · Data science*
 
-I like the parts of a problem that require investigation: what the data actually contains, how a model arrives at a decision, and what evidence would tell us whether a change made things better.
+I’m an AI engineer in an enterprise AI Lab with a background in data science and analytics. I lead the design and development of AI applications and evaluation infrastructure, working with product teams and domain experts to turn complex requirements into working systems.
 
 [**LinkedIn ↗**](https://www.linkedin.com/in/alexisbrignonitech/) · [**Email ↗**](mailto:alexis.brignoni@outlook.com)
 
@@ -17,17 +17,19 @@ I like the parts of a problem that require investigation: what the data actually
 
 ## Featured research
 
-### Spanish complementizer variation
+### Spanish linguistic variation research
 
-In collaboration with university faculty, I contribute to corpus linguistics research on when Spanish speakers omit **que**, with a focus on variation after **creer** (“to think” or “to believe”).
+I collaborate with faculty at the University at Buffalo on research into Spanish grammatical variation and the factors that shape how people use language. My role focuses on maintaining and improving the Python workflows used to extract, prepare, and validate research data.
 
-My contribution centers on recovering and validating the research corpus, tracing gaps through earlier code and processing records, and building reproducible workflows for cleaning and annotation. The work brings data science and software engineering into a broader linguistic research effort.
+I investigate problems in existing code and datasets, recover missing material, and develop reproducible workflows for cleaning, sampling, and annotation. Working with faculty, I translate research needs into scripts and data preparation methods that support linguistic analysis.
+
+[**About the research at the University at Buffalo ↗**](https://arts-sciences.buffalo.edu/romance-languages-literatures/news-events/recent-news/adrian-riccelli-and-colleen-balukas-receive-ub-dssn-enabling-gra.html)
 
 ## Tools I use
 
 **Engineering:** Python, SQL, FastAPI, PostgreSQL, pytest, GitHub Actions
 
-**AI and measurement:** LLM evaluation, MCP, LangSmith, OpenTelemetry
+**AI and evaluation:** LLM evaluation, MCP, LangSmith, OpenTelemetry
 
 **Cloud:** AWS, Azure
 
@@ -39,6 +41,3 @@ My contribution centers on recovering and validating the research corpus, tracin
 
 </details>
 
----
-
-[linkedin.com/in/alexisbrignonitech](https://www.linkedin.com/in/alexisbrignonitech/) · [alexis.brignoni@outlook.com](mailto:alexis.brignoni@outlook.com)
